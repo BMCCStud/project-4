@@ -572,3 +572,46 @@ a:hover{ text-decoration: underline; text-underline-offset: 3px; }
     opacity: 0;
   }
 }  
+
+/* Section wrapper */
+.project-description {
+  padding: 4rem 0;
+  background: #fafafa;
+  color: #333;
+  line-height: 1.7;
+}
+
+/* Narrower text for better readability */
+.project-description .narrow {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* Title styling */
+.section-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #b30000; /* festive red accent */
+}
+
+/* Paragraph spacing */
+.project-description p {
+  margin-bottom: 1.2rem;
+  font-size: 1.05rem;
+}
+
+/* Fade-in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
