@@ -1,42 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Basic responsive page starter with semantic HTML, modern CSS, and accessibility-friendly patterns.">
-    <title>Basic Responsive Page</title>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Christmas NYC — Home</title>
+  <meta name="description" content="A stylish 4-page mini guide to Christmas in New York City: places to visit, where to eat, and where to shop." />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+  <style>
+    /* Сніг */
+    #snow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: #fff;
+      font-size: 1.2em;
+      user-select: none;
+      pointer-events: none;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
-
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-        <!-- add site wide header content here -->
-    </header>
+  <a class="skip-link" href="#content">Skip to content</a>
 
-    <main id="main">
-        <!-- add main page content here -->
-        <p>This page is intentionally blank. See demo.html for an example.</p>
-    </main>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Go to home">
+        <span class="brand-mark" aria-hidden="true">✨</span>
+        <span class="brand-text">Christmas NYC</span>
+      </a>
 
-    <footer class="site-footer">
-        <!-- add site-wide footer content here -->
-    </footer>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
 
-    <!-- Leave this as the last thing before the closing /body tag -->
-        <!-- jQuery via CDN with modern dynamic fallback -->
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
-        <script>
-            if (!window.jQuery) {
-                const fallback = document.createElement('script');
-                fallback.src = 'js/vendor/jquery-3.7.1.min.js';
-                fallback.defer = true;
-                document.head.appendChild(fallback);
-            }
-        </script>
-    <script src="js/main.js" defer></script>
+      <nav class="nav" data-nav>
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="places.html">Places</a>
+        <a class="nav-link" href="food.html">Food</a>
+        <a class="nav-link" href="shopping.html">Shopping</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge" aria-label="Seasonal city guide">
+            <span class="dot" aria-hidden="true"></span>
+            Winter City Guide • NYC
+          </div>
+
+          <h1>New York at Christmas,<br/>done right.</h1>
+
+          <p class="lead">
+            Experience the magic of the city that never sleeps during the most festive season of the year. From sparkling holiday lights along Fifth Avenue to cozy winter markets, iconic Christmas trees, and unforgettable ice-skating spots, this guide will help you make the most of your day in New York City at Christmas.
+
+Whether you’re looking for the perfect photo spots, delicious seasonal treats, or unique gift ideas, our curated mini-guide will lead you through the city’s best holiday experiences. Walk, explore, and immerse yourself in the winter wonderland that only New York can offer.
+Twinkling lights, cozy streets, and festive cheer await!
+          </p>
+                  <div class="note">
+            <strong>Tip:</strong> Start early for quieter photos (Central Park), then save Midtown lights for evening.
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="media-card">
+            <div class="media-top">
+              <div class="media-title">Christmas in NYC (video)</div>
+              <div class="media-sub">A quick mood-setter before planning your route</div>
+            </div>
+
+            <div class="video">
+              <iframe 
+                width="560" 
+                height="315" 
+                src="https://www.youtube-nocookie.com/embed/8VcJLpxcI_E?si=5Io-niGMXf-W3qnR&amp;start=6" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" 
+                allowfullscreen>
+              </iframe>
+            </div>
+
+       <div class="media-bottom">
+  <a class="pill" href="https://bryantpark.org/activities/bank-of-america-winter-village-at-bryant-park" target="_blank">Markets</a>
+  <a class="pill" href="https://wollman-rink.new-york-tickets.com/?ci=1&cm=23290021887_194317618452_c_g_ice%20skating%20tickets%20central%20park_p_&gad_source=1&gad_campaignid=23290021887&gbraid=0AAAAACRC4b2EGVJdsIwl1ErJ6rbXpkQRU&gclid=Cj0KCQiA0p7KBhCkARIsAE6XlamhcW76_Bc28C1jiot68Tu1vBzge4LsXt24Fvv_4-8zPoOJPAlsokcaAtCcEALw_wcB" target="_blank">Skating</a>
+  <a class="pill" href="https://www.rockefellercenter.com/" target="_blank">Views</a>
+  <a class="pill" href="https://www.saksfifthavenue.com/c/content/saks-2025-exclusive-holiday-experiences" target="_blank">Saks Fifth Avenue </a>
+</div>      
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="small">© <span id="year"></span> Christmas NYC • Mini guide</div>
+      <div class="small">
+        <a href="index.html">Home</a> · <a href="places.html">Places</a> · <a href="food.html">Food</a> · <a href="shopping.html">Shopping</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Snow container -->
+  <div id="snow-container"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const snowContainer = document.getElementById('snow-container');
+      const snowflakeCount = 50;
+
+      for (let i = 0; i < snowflakeCount; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        snowflake.innerHTML = '❄';
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        snowflake.style.animationDelay = Math.random() * 5 + 's';
+        snowContainer.appendChild(snowflake);
+      }
+    });
+  </script>
+
 </body>
-
 </html>
